@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Albums</title>
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/albums.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Photo Albums</h1>
+    <button class="btn btn-primary" id="btn-new-album">+ New Album</button>
+  </header>
+
+  <main class="app-main" id="albums-container">
+    <div class="loading" id="loading-spinner">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <!-- New Album Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">New Album</h2>
+      <form id="new-album-form" novalidate>
+        <div class="form-group">
+          <label for="album-name">Album Name</label>
+          <input type="text" id="album-name" name="name" placeholder="e.g. Summer Hike" required maxlength="255" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="album-date">Date</label>
+          <input type="date" id="album-date" name="date" required />
+        </div>
+        <div id="form-error" role="alert" aria-live="polite"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Album</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

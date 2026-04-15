@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Album</title>
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/tiles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="album-header">
+      <button class="btn btn-secondary btn-back" id="btn-back" aria-label="Back to albums">&#8592; Back</button>
+      <div>
+        <h1 class="album-title" id="album-title">Loading…</h1>
+        <p class="album-date" id="album-date"></p>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-add-photos">+ Add Photos</button>
+  </header>
+
+  <main class="app-main">
+    <!-- Add photos panel -->
+    <div class="add-photos-area hidden" id="add-photos-area">
+      <p class="add-photos-hint">Select image files from your device (JPEG, PNG, GIF, WebP — max 50 MB each)</p>
+      <button class="btn btn-secondary" id="btn-pick-files">Choose Files</button>
+      <input type="file" id="file-input" accept="image/jpeg,image/png,image/gif,image/webp" multiple aria-hidden="true" tabindex="-1" />
+      <div id="upload-error" role="alert" aria-live="polite"></div>
+    </div>
+
+    <div class="loading" id="loading-spinner">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="tiles-grid" id="tiles-grid"></div>
+
+    <div class="empty-state hidden" id="empty-state">
+      <p>No photos yet</p>
+      <p class="empty-hint">Add photos using the button above.</p>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">&#215;</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script type="module" src="/src/js/album.js"></script>
+</body>
+</html>

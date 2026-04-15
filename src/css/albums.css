@@ -1,0 +1,114 @@
+/* ── Date-group sections ──────────────────────────────────────────────────── */
+.date-group {
+  margin-bottom: var(--space-2xl);
+}
+
+.date-group-header {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Album grid ───────────────────────────────────────────────────────────── */
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-md);
+}
+
+/* ── Album card ───────────────────────────────────────────────────────────── */
+.album-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  border: 2px solid transparent;
+  user-select: none;
+}
+
+.album-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.album-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Drag states */
+.album-card.dragging {
+  opacity: 0.35;
+  box-shadow: none;
+}
+
+.album-card.drag-over {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+}
+
+/* ── Card cover image ─────────────────────────────────────────────────────── */
+.album-card-cover {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg);
+  position: relative;
+}
+
+.album-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.album-card:hover .album-card-cover img {
+  transform: scale(1.04);
+}
+
+.album-card-cover .no-cover {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+}
+
+/* ── Card info ────────────────────────────────────────────────────────────── */
+.album-card-info {
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+}
+
+.album-card-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.album-card-meta {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* ── Drag-and-drop placeholder ────────────────────────────────────────────── */
+.drag-placeholder {
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-lg);
+  background: rgba(59,130,246,.06);
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
